@@ -1,0 +1,213 @@
+/* 기본 스타일 */
+:root {
+    --bg-color: #1a1a2e;
+    --card-bg-color: #16213e;
+    --primary-color: #0f3460;
+    --accent-color: #e94560;
+    --text-color: #dcdcdc;
+    --neon-green: #39ff14;
+    --neon-yellow: #fff01f;
+    --neon-red: #ff3131;
+}
+
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    background-color: var(--card-bg-color);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* 헤더 */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--primary-color);
+    padding-bottom: 20px;
+}
+header h1 {
+    color: #fff;
+    font-size: 2em;
+    margin: 0;
+}
+.teacher-name {
+    font-size: 1.1em;
+    color: var(--accent-color);
+    margin-top: 5px;
+}
+
+/* 청소 목록 */
+.task-list ul {
+    list-style: none;
+    padding: 0;
+}
+.tool-section {
+    margin-bottom: 30px;
+}
+.tool-section h2 {
+    color: var(--accent-color);
+    font-size: 1.5em;
+    margin-bottom: 15px;
+}
+.task-list li {
+    background-color: var(--primary-color);
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.1em;
+    transition: transform 0.2s ease-in-out;
+}
+.task-list li:hover {
+    transform: scale(1.02);
+}
+
+/* 상태 표시 동그라미 */
+.status-indicator-wrapper {
+    position: relative;
+}
+.status-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+.status-circle:not(.readonly):hover {
+    transform: scale(1.1);
+}
+.status-circle.readonly {
+    cursor: default;
+}
+
+/* 네온 효과 */
+.status-circle.gray {
+    background-color: #4a4a4a;
+    box-shadow: 0 0 5px #333, 0 0 10px #333;
+}
+.status-circle.green {
+    background-color: var(--neon-green);
+    box-shadow: 0 0 8px var(--neon-green), 0 0 16px var(--neon-green), 0 0 24px var(--neon-green);
+}
+.status-circle.yellow {
+    background-color: var(--neon-yellow);
+    box-shadow: 0 0 8px var(--neon-yellow), 0 0 16px var(--neon-yellow), 0 0 24px var(--neon-yellow);
+}
+.status-circle.red {
+    background-color: var(--neon-red);
+    box-shadow: 0 0 8px var(--neon-red), 0 0 16px var(--neon-red), 0 0 24px var(--neon-red);
+}
+
+/* 푸터 */
+footer {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 0.9em;
+    color: #aaa;
+}
+
+/* 색상 선택 팔레트 */
+.color-palette {
+    position: absolute;
+    display: flex;
+    gap: 8px;
+    background-color: rgba(0, 0, 0, 0.8);
+    padding: 8px;
+    border-radius: 20px;
+    z-index: 100;
+}
+.color-option {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.color-option:hover {
+    transform: scale(1.2);
+}
+.color-option[data-color="green"] { background-color: var(--neon-green); }
+.color-option[data-color="yellow"] { background-color: var(--neon-yellow); }
+.color-option[data-color="red"] { background-color: var(--neon-red); }
+
+/* 로그인 페이지 */
+.login-container {
+    max-width: 400px;
+    margin-top: 50px;
+}
+.login-form {
+    display: flex;
+    flex-direction: column;
+}
+.login-form h2 {
+    text-align: center;
+    color: #fff;
+}
+.form-group {
+    margin-bottom: 20px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+}
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid var(--primary-color);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    box-sizing: border-box; /* padding이 너비에 포함되도록 설정 */
+}
+.login-form button {
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    background-color: var(--accent-color);
+    color: #fff;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.login-form button:hover {
+    background-color: #d63c54;
+}
+.error-message {
+    color: var(--neon-red);
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* 관리자 페이지 */
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logout-button {
+    background-color: var(--accent-color);
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+.logout-button:hover {
+    background-color: #d63c54;
+}

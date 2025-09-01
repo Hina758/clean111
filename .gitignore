@@ -1,0 +1,15 @@
+Python
+pycache/
+*.py[cod]
+*$py.class
+
+Virtual environment
+venv/
+env/
+
+Instance folder (for database)
+/instance
+
+IDE / Editor specific
+.vscode/
+.idea/

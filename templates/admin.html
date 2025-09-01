@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>관리자 - 청소 상태 확인</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="admin-header">
+            <h1>📋 청소 상태 확인</h1>
+            <a href="{{ url_for('logout') }}" class="logout-button">로그아웃</a>
+        </header>
+
+        <main class="task-list">
+            {% for tool, tasks in tasks_by_tool.items() %}
+            <section class="tool-section">
+                <h2>{{ tool }}</h2>
+                <ul>
+                    {% for task in tasks %}
+                    <li>
+                        <span>{{ task.area }} {{ task.count }}명</span>
+                        <div class="status-indicator-wrapper">
+                             <div class="status-circle {{ task.status }} readonly"></div>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </section>
+            {% endfor %}
+        </main>
+    </div>
+</body>
+</html>

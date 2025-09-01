@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>오늘의 청소 당번</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✨ 오늘의 청소 당번 ✨</h1>
+            <p class="teacher-name">담당: 조남현 선생님</p>
+        </header>
+
+        <main class="task-list">
+            {% for tool, tasks in tasks_by_tool.items() %}
+            <section class="tool-section">
+                <h2>{{ tool }}</h2>
+                <ul>
+                    {% for task in tasks %}
+                    <li data-task-id="{{ task.id }}">
+                        <span>{{ task.area }} {{ task.count }}명</span>
+                        <div class="status-indicator-wrapper">
+                             <div class="status-circle {{ task.status }}" title="클릭해서 상태 변경"></div>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </section>
+            {% endfor %}
+        </main>
+
+        <footer>
+            <p>자신이 맡은 구역 청소가 끝나면 동그라미를 눌러주세요!</p>
+        </footer>
+    </div>
+
+    <!-- 색상 선택 팔레트 (숨겨져 있음) -->
+    <div id="color-palette" class="color-palette" style="display: none;">
+        <div class="color-option" data-color="green"></div>
+        <div class="color-option" data-color="yellow"></div>
+        <div class="color-option" data-color="red"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
